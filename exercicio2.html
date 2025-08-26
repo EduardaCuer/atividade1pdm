@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercício 2</title>
+</head>
+<body>
+    <h1>Exercício 2 de PDM</h1>
+    <h2>Digite dois números para a soma</h2>
+
+   
+    <input type="number" id="num1" step="any"><br><br>
+
+    <input type="number" id="num2" step="any"><br><br>
+
+    <button onclick="somar()">Somar</button>
+
+    <h3 id="resultado"></h3>
+
+    <ul>
+        <li><a href="index.html">Voltar</a></li>
+    </ul>
+
+    <script>
+        function somar() {
+            let n1 = parseFloat(document.getElementById("num1").value);
+            let n2 = parseFloat(document.getElementById("num2").value);
+
+            if (isNaN(n1) || isNaN(n2)) {
+                document.getElementById("resultado").innerText = "Digite valores válidos.";
+            } else {
+                let soma = n1 + n2;
+                document.getElementById("resultado").innerText = "Soma: " + soma;
+            }
+        }
+    </script>
+</body>
+</html>

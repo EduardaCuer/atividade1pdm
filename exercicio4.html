@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Exercício 4</title>
+</head>
+<body>
+    <h2>Exercício 4 - Tabuada</h2>
+
+    <input type="number" id="n" placeholder="Número">
+    <button onclick="calc()">Mostrar</button>
+
+    <p id="res"></p>
+
+    <a href="index.html">Voltar</a>
+
+    <script>
+        function calc(){
+            let num = parseInt(n.value);
+            if(isNaN(num)){ res.innerText = "Digite um número"; return; }
+            res.innerText = [...Array(11).keys()].map(i => `${num} x ${i} = ${num*i}`).join('\n');
+        }
+    </script>
+</body>
+</html>

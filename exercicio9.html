@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora com Funções</title>
+</head>
+<body>
+    <h2>Calculadora Simples</h2>
+
+    <label>Número 1:</label>
+    <input type="number" id="num1"><br>
+
+    <label>Número 2:</label>
+    <input type="number" id="num2"><br><br>
+
+    <button onclick="calcular('soma')">Somar</button>
+    <button onclick="calcular('subtracao')">Subtrair</button>
+    <button onclick="calcular('multiplicacao')">Multiplicar</button>
+    <button onclick="calcular('divisao')">Dividir</button>
+
+    <p id="resultado"></p>
+
+    <script>
+        // Funções para cada operação
+        function soma(a, b) {
+            return a + b;
+        }
+
+        function subtracao(a, b) {
+            return a - b;
+        }
+
+        function multiplicacao(a, b) {
+            return a * b;
+        }
+
+        function divisao(a, b) {
+            if (b === 0) {
+                return "Erro: divisão por zero!";
+            }
+            return a / b;
+        }
+
+        // Função controladora
+        function calcular(operacao) {
+            const num1 = parseFloat(document.getElementById("num1").value);
+            const num2 = parseFloat(document.getElementById("num2").value);
+            const resultado = document.getElementById("resultado");
+
+            if (isNaN(num1) || isNaN(num2)) {
+                resultado.innerText = "Por favor, digite dois números válidos.";
+                return;
+            }
+
+            let res;
+
+            switch (operacao) {
+                case 'soma':
+                    res = soma(num1, num2);
+                    break;
+                case 'subtracao':
+                    res = subtracao(num1, num2);
+                    break;
+                case 'multiplicacao':
+                    res = multiplicacao(num1, num2);
+                    break;
+                case 'divisao':
+                    res = divisao(num1, num2);
+                    break;
+                default:
+                    res = "Operação inválida";
+            }
+
+            resultado.innerText = "Resultado: " + res;
+        }
+    </script>
+</body>
+</html>

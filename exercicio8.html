@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funcionários - Salário Mínimo</title>
+</head>
+<body>
+    <h2>Cadastrar Funcionário</h2>
+
+    <label>Nome:</label>
+    <input type="text" id="nome"><br>
+
+    <label>Idade:</label>
+    <input type="number" id="idade"><br>
+
+    <label>Sexo:</label>
+    <select id="sexo">
+        <option value="Masculino">Masculino</option>
+        <option value="Feminino">Feminino</option>
+        <option value="Outro">Outro</option>
+    </select><br>
+
+    <label>Salário (R$):</label>
+    <input type="number" id="salario" step="0.01"><br><br>
+
+    <button onclick="adicionarFuncionario()">Adicionar Funcionário</button>
+    <button onclick="mostrarAcimaDoMinimo()">Mostrar com Salário > R$1412</button>
+
+    <p id="mensagem"></p>
+    <h3>Funcionários com salário acima do mínimo:</h3>
+    <ul id="lista"></ul>
+
+    <script>
+        const funcionarios = [];
+        const salarioMinimo = 1412;
+
+        function adicionarFuncionario() {
+            const nome = document.getElementById("nome").value;
+            const idade = parseInt(document.getElementById("idade").value);
+            const sexo = document.getElementById("sexo").value;
+            const salario = parseFloat(document.getElementById("salario").value);
+            const mensagem = document.getElementById("mensagem");
+
+            if (!nome || isNaN(idade) || isNaN(salario)) {
+                mensagem.innerText = "Por favor, preencha todos os campos corretamente.";
+                return;
+            }
+
+            funcionarios.push({ nome, idade, sexo, salario });
+
+            mensagem.innerText = `Funcionário ${nome} adicionado com sucesso! Total: ${funcionarios.length}`;
+
+            // Limpar campos
+            document.getElementById("nome").value = "";
+            document.getElementById("idade").value = "";
+            document.getElementById("salario").value = "";
+            document.getElementById("nome").focus();
+        }
+
+        function mostrarAcimaDoMinimo() {
+            const lista = document.getElementById("lista");
+            lista.innerHTML = "";
+
+            if (funcionarios.length < 5) {
+                document.getElementById("mensagem").innerText = "Cadastre pelo menos 5 funcionários antes de continuar.";
+                return;
+            }
+
+            const filtrados = funcionarios.filter(f => f.salario > salarioMinimo);
+
+            if (filtrados.length === 0) {
+                lista.innerHTML = "<li>Nenhum funcionário com salário acima do mínimo.</li>";
+                return;
+            }
+
+            filtrados.forEach(f => {
+                const item = document.createElement("li");
+                item.innerText = `${f.nome} | Idade: ${f.idade} | Sexo: ${f.sexo} | Salário: R$ ${f.salario.toFixed(2)}`;
+                lista.appendChild(item);
+            });
+        }
+    </script>
+</body>
+</html>
